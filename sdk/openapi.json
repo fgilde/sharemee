@@ -23231,6 +23231,16 @@
           },
           "protected": {
             "type": "boolean"
+          },
+          "reference": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DataFilterReferenceDto"
+              }
+            ]
           }
         }
       },
@@ -23319,6 +23329,28 @@
           },
           "timedOut": {
             "type": "boolean"
+          }
+        }
+      },
+      "DataFilterReferenceDto": {
+        "required": [
+          "entitySet",
+          "key",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "text": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -29567,12 +29599,17 @@
       },
       "RateLimitingStatusDto": {
         "required": [
-          "enabled"
+          "enabled",
+          "countersFull"
         ],
         "type": "object",
         "properties": {
           "enabled": {
             "type": "boolean"
+          },
+          "countersFull": {
+            "type": "boolean",
+            "default": false
           }
         }
       },

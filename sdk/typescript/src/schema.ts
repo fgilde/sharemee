@@ -22241,6 +22241,7 @@ export interface components {
             flags: boolean;
             options: null | components["schemas"]["QueryOption"][];
             protected: boolean;
+            reference?: null | components["schemas"]["DataFilterReferenceDto"];
         };
         /** @enum {unknown} */
         DataFilterLayer: "System" | "Tenant" | "Group" | "Role";
@@ -22262,6 +22263,11 @@ export interface components {
             /** Format: int64 */
             total: null | number | string;
             timedOut: boolean;
+        };
+        DataFilterReferenceDto: {
+            entitySet: string;
+            key: string;
+            text: string[];
         };
         DataFilterSetStateDto: {
             entitySet: string;
@@ -23795,6 +23801,8 @@ export interface components {
         RateLimitAlgorithm: "FixedWindow" | "SlidingWindow";
         RateLimitingStatusDto: {
             enabled: boolean;
+            /** @default false */
+            countersFull: boolean;
         };
         /** @enum {unknown} */
         RateLimitPartition: "Caller" | "IpAddress";
