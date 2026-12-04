@@ -10341,7 +10341,9 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    path?: string[];
+                };
                 header?: never;
                 path: {
                     entitySet: string;
