@@ -17,7 +17,7 @@ public static class DemoSeed
         seed.Roles.Add(new SeedRole(DemoUsers.MemberRole, "Reads, uploads and edits content, works in workspaces",
         [
             NodePermissions.Read, NodePermissions.Create, NodePermissions.Update, NodePermissions.Move, AssetPermissions.Download,
-            WorkspacePermissions.Create, PeoplePermissions.View, DrmPermissions.Offers, DrmPermissions.Purchase, ChatPermissions.Use,
+            WorkspacePermissions.Create, PeoplePermissions.View, DrmPermissions.Offers, DrmPermissions.Purchase, ChatPermissions.Use, ChatPermissions.CreateGroups,
         ]));
         seed.Users.AddRange(DemoUsers.All.Select(u => new SeedUser(u.Email, u.Password, u.FirstName, u.LastName, u.IsAdmin) { Roles = u.Roles ?? [] }));
     }

@@ -347,6 +347,9 @@ namespace Shareme.Infrastructure.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)");
 
+                    b.Property<Guid?>("GroupId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsGroup")
                         .HasColumnType("boolean");
 
@@ -365,6 +368,9 @@ namespace Shareme.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("TenantId", "DirectKey")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId", "GroupId")
                         .IsUnique();
 
                     b.ToTable("ChatConversations", "cw");
