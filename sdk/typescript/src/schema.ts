@@ -21832,6 +21832,11 @@ export interface components {
             callsTools: boolean;
             error: null | string;
         };
+        AiFileDto: {
+            name: string;
+            contentType: string;
+            data: string;
+        };
         AiFindingDto: {
             value: string;
             /** Format: double */
@@ -21869,6 +21874,7 @@ export interface components {
         AiSendRequest: {
             text: string;
             ui?: null | components["schemas"]["AiUiContext"];
+            files?: null | components["schemas"]["AiFileDto"][];
         };
         AiSessionDetailDto: {
             /** Format: uuid */
@@ -21887,6 +21893,8 @@ export interface components {
         };
         AiSessionRequest: {
             title: null | string;
+            /** Format: uuid */
+            id?: null | string;
         };
         AiStatusDto: {
             available: boolean;
@@ -22188,6 +22196,7 @@ export interface components {
             groupId?: null | string;
             /** Format: int32 */
             memberCount: number | string;
+            ownsGroup: boolean;
         };
         ChatGroupDto: {
             /** Format: uuid */

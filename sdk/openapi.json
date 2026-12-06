@@ -20727,6 +20727,25 @@
           }
         }
       },
+      "AiFileDto": {
+        "required": [
+          "name",
+          "contentType",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      },
       "AiFindingDto": {
         "required": [
           "value",
@@ -20883,6 +20902,15 @@
                 "$ref": "#/components/schemas/AiUiContext"
               }
             ]
+          },
+          "files": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AiFileDto"
+            }
           }
         }
       },
@@ -20946,6 +20974,13 @@
               "null",
               "string"
             ]
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -22140,7 +22175,8 @@
           "lastMessage",
           "lastAt",
           "unread",
-          "memberCount"
+          "memberCount",
+          "ownsGroup"
         ],
         "type": "object",
         "properties": {
@@ -22195,6 +22231,9 @@
               "string"
             ],
             "format": "int32"
+          },
+          "ownsGroup": {
+            "type": "boolean"
           }
         }
       },
