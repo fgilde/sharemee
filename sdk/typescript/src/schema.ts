@@ -21487,6 +21487,188 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chat/calls/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChatCallStatusDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/chats/{id}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": null | components["schemas"]["JoinChatCallRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChatCallTokenDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/chats/{id}/call/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/chats/{id}/call/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/chat/chats/{id}/attachments": {
         parameters: {
             query?: never;
@@ -22171,6 +22353,38 @@ export interface components {
             isImage: boolean;
             hasThumbnail: boolean;
         };
+        ChatCallDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            conversationId: string;
+            /** Format: uuid */
+            startedBy: string;
+            /** Format: date-time */
+            startedAt: string;
+            video: boolean;
+            participants: string[];
+            declined: string[];
+            rings: boolean;
+            /** Format: date-time */
+            endedAt?: null | string;
+        };
+        ChatCallMessageDto: {
+            /** Format: uuid */
+            callId: string;
+            missed: boolean;
+            duration: string;
+            video: boolean;
+        };
+        ChatCallStatusDto: {
+            available: boolean;
+        };
+        ChatCallTokenDto: {
+            url: string;
+            token: string;
+            room: string;
+            call: components["schemas"]["ChatCallDto"];
+        };
         ChatContactDto: {
             /** Format: uuid */
             userId: string;
@@ -22197,6 +22411,8 @@ export interface components {
             /** Format: int32 */
             memberCount: number | string;
             ownsGroup: boolean;
+            call?: null | components["schemas"]["ChatCallDto"];
+            lastCall?: null | components["schemas"]["ChatCallMessageDto"];
         };
         ChatGroupDto: {
             /** Format: uuid */
@@ -22239,6 +22455,7 @@ export interface components {
             reactions: components["schemas"]["ChatReactionDto"][];
             attachments: components["schemas"]["ChatAttachmentDto"][];
             hasEntityMentions: boolean;
+            call?: null | components["schemas"]["ChatCallMessageDto"];
         };
         ChatReactionDto: {
             emoji: string;
@@ -23232,6 +23449,10 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             link: string;
+        };
+        JoinChatCallRequest: {
+            /** @default false */
+            video: boolean;
         };
         JsonElement: unknown;
         KeycloakThemeStatusDto: {
