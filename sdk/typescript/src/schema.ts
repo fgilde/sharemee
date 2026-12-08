@@ -7973,6 +7973,172 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/realtime/presence/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PresenceDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/realtime/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserStatusSetupDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SetUserStatusRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserStatusSetupDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/realtime/status/away": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SetUserAwayRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/realtime/watches": {
         parameters: {
             query?: never;
@@ -22368,6 +22534,9 @@ export interface components {
             rings: boolean;
             /** Format: date-time */
             endedAt?: null | string;
+            busy?: null | string[];
+            /** @default false */
+            answered: boolean;
         };
         ChatCallMessageDto: {
             /** Format: uuid */
@@ -22378,6 +22547,7 @@ export interface components {
         };
         ChatCallStatusDto: {
             available: boolean;
+            ringTimeout?: null | string;
         };
         ChatCallTokenDto: {
             url: string;
@@ -23426,6 +23596,7 @@ export interface components {
             canUpdate: boolean;
             canUndo: boolean;
             keyFields: string[];
+            documentExtensions?: null | string[];
         };
         InheritanceRequest: {
             interrupt: boolean;
@@ -24059,6 +24230,17 @@ export interface components {
             /** Format: uuid */
             replyToId?: null | string;
             attachmentIds?: null | string[];
+        };
+        PresenceDto: {
+            /** Format: uuid */
+            userId: string;
+            online: boolean;
+            status?: null | string;
+            text?: null | string;
+            /** Format: date-time */
+            until?: null | string;
+            /** @default false */
+            away: boolean;
         };
         PreviewDataFilterRequest: {
             entitySet: string;
@@ -24922,9 +25104,18 @@ export interface components {
             isInitialized: boolean;
             passwordRules?: null | components["schemas"]["PasswordRules"];
         };
+        SetUserAwayRequest: {
+            away: boolean;
+        };
         SetUserEmailRequest: {
             email: string;
             confirmed: boolean;
+        };
+        SetUserStatusRequest: {
+            status: null | string;
+            text?: null | string;
+            /** Format: date-time */
+            until?: null | string;
         };
         ShareDto: {
             /** Format: uuid */
@@ -25325,6 +25516,19 @@ export interface components {
             /** Format: int32 */
             maxSessions: null | number | string;
             sessions: components["schemas"]["UserSessionDto"][];
+        };
+        UserStatusDefinitionDto: {
+            key: string;
+            label: string;
+            color: string;
+            icon: null | string;
+            doNotDisturb: boolean;
+        };
+        UserStatusSetupDto: {
+            statuses: components["schemas"]["UserStatusDefinitionDto"][];
+            awayAfter: null | string;
+            appearOffline: boolean;
+            mine: components["schemas"]["PresenceDto"];
         };
         WatermarkDto: {
             /** Format: uuid */

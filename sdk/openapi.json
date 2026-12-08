@@ -7365,6 +7365,136 @@
         }
       }
     },
+    "/api/v1/realtime/presence/users": {
+      "get": {
+        "tags": [
+          "Realtime"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PresenceDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/realtime/status": {
+      "get": {
+        "tags": [
+          "Realtime"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStatusSetupDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Realtime"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStatusSetupDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/realtime/status/away": {
+      "put": {
+        "tags": [
+          "Realtime"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserAwayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/realtime/watches": {
       "get": {
         "tags": [
@@ -22332,6 +22462,20 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "busy": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "answered": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -22368,6 +22512,13 @@
         "properties": {
           "available": {
             "type": "boolean"
+          },
+          "ringTimeout": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -26729,6 +26880,15 @@
             "items": {
               "type": "string"
             }
+          },
+          "documentExtensions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -29338,6 +29498,46 @@
               "type": "string",
               "format": "uuid"
             }
+          }
+        }
+      },
+      "PresenceDto": {
+        "required": [
+          "userId",
+          "online",
+          "away"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "until": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "away": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -32908,6 +33108,17 @@
           }
         }
       },
+      "SetUserAwayRequest": {
+        "required": [
+          "away"
+        ],
+        "type": "object",
+        "properties": {
+          "away": {
+            "type": "boolean"
+          }
+        }
+      },
       "SetUserEmailRequest": {
         "required": [
           "email",
@@ -32920,6 +33131,33 @@
           },
           "confirmed": {
             "type": "boolean"
+          }
+        }
+      },
+      "SetUserStatusRequest": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "until": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -34578,6 +34816,66 @@
             "items": {
               "$ref": "#/components/schemas/UserSessionDto"
             }
+          }
+        }
+      },
+      "UserStatusDefinitionDto": {
+        "required": [
+          "key",
+          "label",
+          "color",
+          "icon",
+          "doNotDisturb"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "doNotDisturb": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UserStatusSetupDto": {
+        "required": [
+          "statuses",
+          "awayAfter",
+          "appearOffline",
+          "mine"
+        ],
+        "type": "object",
+        "properties": {
+          "statuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserStatusDefinitionDto"
+            }
+          },
+          "awayAfter": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "appearOffline": {
+            "type": "boolean"
+          },
+          "mine": {
+            "$ref": "#/components/schemas/PresenceDto"
           }
         }
       },
