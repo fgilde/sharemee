@@ -8711,6 +8711,28 @@
         }
       }
     },
+    "/api/v1/data/sets": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataTransferSetDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/data/imports": {
       "get": {
         "tags": [
@@ -24533,6 +24555,38 @@
           "Export"
         ]
       },
+      "DataTransferSetDto": {
+        "required": [
+          "entitySet",
+          "system",
+          "canImport",
+          "fields"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "system": {
+            "type": "boolean"
+          },
+          "canImport": {
+            "type": "boolean"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "DataTransferStatus": {
         "enum": [
           "Draft",
@@ -26889,6 +26943,12 @@
             "items": {
               "type": "string"
             }
+          },
+          "hint": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
