@@ -7,6 +7,7 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
     <TreatWarningsAsErrors Condition="$(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/'))">true</TreatWarningsAsErrors>
   </PropertyGroup>
