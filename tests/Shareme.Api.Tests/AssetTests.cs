@@ -294,7 +294,8 @@ public sealed class AssetTests(ApiFixture api) : IAsyncLifetime
             ["confidential"] = [new(V: JsonSerializer.SerializeToElement(true))],
         }, Ct)).EnsureSuccessStatusCode();
         var deadline = DateTime.UtcNow.AddSeconds(60);
-        while ((await DerivationsAsync(image.AssetId)).Single(d => d.Kind == "social").State != DerivationStates.Ready || (await CenterAsync(reader, image.AssetId, "social")).B < 200)
+        // the old rendition is replaced while this polls: Ready can turn pending (404) between the state and the download
+        while ((await DerivationsAsync(image.AssetId)).Single(d => d.Kind == "social").State != DerivationStates.Ready || (await CenterAsync(reader, image.AssetId, "social", missingIsNull: true))?.B is not >= 200)
         {
             DateTime.UtcNow.ShouldBeLessThan(deadline, "the confidential watermark was not applied");
             await Task.Delay(250, Ct);
@@ -517,8 +518,16 @@ public sealed class AssetTests(ApiFixture api) : IAsyncLifetime
     }
 
     private static async Task<ImageMagick.IMagickColor<byte>> CenterAsync(HttpClient client, Guid assetId, string kind)
+        => (await CenterAsync(client, assetId, kind, missingIsNull: false))!;
+
+    private static async Task<ImageMagick.IMagickColor<byte>?> CenterAsync(HttpClient client, Guid assetId, string kind, bool missingIsNull)
     {
         using var response = await client.GetAsync($"/api/v1/assets/{assetId}/derivations/{kind}", Ct);
+        if (missingIsNull && response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
         response.EnsureSuccessStatusCode();
         using var image = new ImageMagick.MagickImage(await response.Content.ReadAsByteArrayAsync(Ct));
         return image.GetPixels().GetPixel((int)image.Width / 2, (int)image.Height / 2).ToColor()!;
