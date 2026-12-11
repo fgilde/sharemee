@@ -22314,6 +22314,15 @@
           },
           "enabled": {
             "type": "boolean"
+          },
+          "difficulty": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -22353,6 +22362,15 @@
           "enabled": {
             "type": "boolean",
             "default": true
+          },
+          "difficulty": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -22362,7 +22380,8 @@
           "ReCaptchaV3",
           "Turnstile",
           "HCaptcha",
-          "FriendlyCaptcha"
+          "FriendlyCaptcha",
+          "ProofOfWork"
         ]
       },
       "CaptchaTestRequest": {
