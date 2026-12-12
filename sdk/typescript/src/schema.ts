@@ -22279,6 +22279,8 @@ export interface components {
             name: string;
             description: string;
             parameters?: unknown;
+            /** @default false */
+            answers: boolean;
         };
         AiClientResult: {
             callId: string;

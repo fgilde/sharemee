@@ -20963,7 +20963,8 @@
       "AiClientActionDto": {
         "required": [
           "name",
-          "description"
+          "description",
+          "answers"
         ],
         "type": "object",
         "properties": {
@@ -20973,7 +20974,11 @@
           "description": {
             "type": "string"
           },
-          "parameters": {}
+          "parameters": {},
+          "answers": {
+            "type": "boolean",
+            "default": false
+          }
         }
       },
       "AiClientResult": {
