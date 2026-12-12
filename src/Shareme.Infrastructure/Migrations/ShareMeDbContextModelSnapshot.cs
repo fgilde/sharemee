@@ -589,7 +589,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("AllowedIpRanges")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -627,7 +629,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Origins")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Prefix")
                         .IsRequired()
@@ -647,7 +651,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Scopes")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("SecretHash")
                         .IsRequired()
@@ -2383,7 +2389,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("Groups")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<bool>("GroupsExact")
                         .HasColumnType("boolean");
@@ -2409,7 +2417,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Recipients")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid");
@@ -2641,7 +2651,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("GroupIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Method")
                         .HasMaxLength(10)
@@ -2671,7 +2683,9 @@ namespace Shareme.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("RoleIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Route")
                         .HasMaxLength(400)

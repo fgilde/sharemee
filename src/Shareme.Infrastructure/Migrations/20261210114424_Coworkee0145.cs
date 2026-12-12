@@ -16,7 +16,8 @@ namespace Shareme.Infrastructure.Migrations
                 schema: "cw",
                 table: "ApiKeys",
                 type: "text[]",
-                nullable: false);
+                nullable: false,
+                defaultValueSql: "'{}'");
 
             migrationBuilder.AddColumn<int>(
                 name: "Kind",
@@ -31,7 +32,8 @@ namespace Shareme.Infrastructure.Migrations
                 schema: "cw",
                 table: "ApiKeys",
                 type: "text[]",
-                nullable: false);
+                nullable: false,
+                defaultValueSql: "'{}'");
 
             migrationBuilder.AddColumn<string>(
                 name: "PublishableSecret",
