@@ -16,6 +16,5 @@ public sealed class ShareMeDatabaseModule : CoworkeeModule
     {
         context.Services.AddMessagingFromAssembly(typeof(ShareMeDatabaseModule).Assembly);
         context.Services.AddAssistantTools();
-        context.Services.AddSingleton<Coworkee.Localization.Resources.ILocalizationResourceContributor, Localization.SharemeTexts>();
     }
 }

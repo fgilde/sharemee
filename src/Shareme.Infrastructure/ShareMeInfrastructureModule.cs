@@ -10,13 +10,14 @@ using Shareme.Application;
 
 namespace Shareme.Infrastructure;
 
-[DependsOn(typeof(ShareMeApplicationModule), typeof(CoworkeeIdentityModule))]
+[DependsOn(typeof(ShareMeApplicationModule), typeof(CoworkeeIdentityModule), typeof(Coworkee.Localization.CoworkeeTextsModule))]
 public sealed class ShareMeInfrastructureModule : CoworkeeModule
 {
     public const string ConnectionStringName = "shareme";
 
     public override void ConfigureServices(ModuleServiceContext context)
     {
+        context.Services.AddSingleton<Coworkee.Localization.Resources.ILocalizationResourceContributor, Localization.SharemeTexts>();
         context.Services.AddCoworkeeDbContext<ShareMeDbContext>((provider, options) => options.UseNpgsql(
             provider.GetRequiredService<IConfiguration>().GetConnectionString(ConnectionStringName),
             npgsql => npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "cw")));
