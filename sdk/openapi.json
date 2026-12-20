@@ -27555,7 +27555,8 @@
           "columns",
           "mode",
           "keyField",
-          "culture"
+          "culture",
+          "expressions"
         ],
         "type": "object",
         "properties": {
@@ -27589,6 +27590,12 @@
               "null",
               "string"
             ]
+          },
+          "expressions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MappingRule"
+            }
           }
         }
       },
@@ -27634,6 +27641,15 @@
           "dryRun": {
             "type": "boolean",
             "default": false
+          },
+          "expressions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MappingRule"
+            }
           }
         }
       },
@@ -28642,6 +28658,21 @@
           },
           "isList": {
             "type": "boolean"
+          }
+        }
+      },
+      "MappingRule": {
+        "required": [
+          "target",
+          "formula"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
           }
         }
       },
@@ -33100,6 +33131,15 @@
               "null",
               "string"
             ]
+          },
+          "expressions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MappingRule"
+            }
           }
         }
       },

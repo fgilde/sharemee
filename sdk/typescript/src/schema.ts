@@ -24416,6 +24416,7 @@ export interface components {
             mode: components["schemas"]["ImportMode"];
             keyField: null | string;
             culture: null | string;
+            expressions: components["schemas"]["MappingRule"][];
         };
         ImportSettings: {
             columns: string[];
@@ -24425,6 +24426,7 @@ export interface components {
             parse?: null | components["schemas"]["ImportParseOptions"];
             /** @default false */
             dryRun: boolean;
+            expressions?: null | components["schemas"]["MappingRule"][];
         };
         ImportSheetDto: {
             /** Format: uuid */
@@ -24658,6 +24660,10 @@ export interface components {
             type: string;
             sample: null | string;
             isList: boolean;
+        };
+        MappingRule: {
+            target: string;
+            formula: string;
         };
         MassEditRequest: {
             mutations: components["schemas"]["PropertyMutation"][];
@@ -25747,6 +25753,7 @@ export interface components {
             mode: components["schemas"]["ImportMode"];
             keyField: null | string;
             culture: null | string;
+            expressions?: null | components["schemas"]["MappingRule"][];
         };
         SaveMailCampaignRequest: {
             name: string;
