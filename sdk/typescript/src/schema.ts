@@ -10273,6 +10273,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/data/{entitySet}/formula-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entitySet: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormulaFieldDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/data/sets": {
         parameters: {
             query?: never;
@@ -11268,6 +11314,52 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/exemption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    entitySet: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterExemptionDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -21059,6 +21151,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/localization/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranslationAvailableDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TranslateTextRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranslatedTextDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/localization/translations": {
         parameters: {
             query?: never;
@@ -23755,6 +23923,9 @@ export interface components {
             valid: boolean;
             problem: null | string;
         };
+        DataFilterExemptionDto: {
+            exempt: boolean;
+        };
         DataFilterFieldDto: {
             name: string;
             type: components["schemas"]["QueryFieldType"];
@@ -24206,6 +24377,16 @@ export interface components {
             following: boolean;
             canFollow: boolean;
         };
+        FormulaFieldDto: {
+            path: string;
+            type: string;
+            kind: components["schemas"]["FormulaFieldKind"];
+        };
+        /**
+         * @default Value
+         * @enum {unknown}
+         */
+        FormulaFieldKind: "Value" | "Reference" | "Collection";
         GlobalSearchDto: {
             nodes: components["schemas"]["NodeDto"][];
             /** Format: int64 */
@@ -26261,10 +26442,23 @@ export interface components {
             move: boolean;
             userIds?: null | string[];
         };
+        TranslatedTextDto: {
+            texts: {
+                [key: string]: string;
+            };
+        };
         TranslateMissingDto: {
             /** Format: int32 */
             translated: number | string;
             translatorAvailable: boolean;
+        };
+        TranslateTextRequest: {
+            text: string;
+            from: string;
+            to: string[];
+        };
+        TranslationAvailableDto: {
+            available: boolean;
         };
         TranslationRowDto: {
             key: string;
