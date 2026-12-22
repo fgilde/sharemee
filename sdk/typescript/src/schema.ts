@@ -3832,6 +3832,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/api-keys/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateApiKeyRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/sessions/me": {
         parameters: {
             query?: never;
@@ -4511,7 +4589,11 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    Page?: number | string;
+                    PageSize?: number | string;
+                    Search?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -4524,7 +4606,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["ClientDto"][];
+                        "application/json": components["schemas"]["PagedResultOfClientDto"];
                     };
                 };
                 /** @description Bad Request */
@@ -4696,6 +4778,50 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/mcp-oauth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["McpOAuthDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -23302,6 +23428,7 @@ export interface components {
             origins?: null | string[];
             allowedIpRanges?: null | string[];
             publishableKey?: null | string;
+            groupIds?: null | string[];
         };
         /**
          * @default Personal
@@ -23662,6 +23789,7 @@ export interface components {
             description?: null | string;
             /** @default false */
             showInLauncher: boolean;
+            registration?: null | components["schemas"]["ClientRegistrationDto"];
         };
         ClientEntityAdminSetDto: {
             entitySet: string;
@@ -23705,6 +23833,13 @@ export interface components {
         ClientEntitySnapshotRequest: {
             columns: components["schemas"]["ClientEntitySnapshotColumn"][];
             expand: null | string;
+        };
+        ClientRegistrationDto: {
+            /** Format: date-time */
+            registeredAt: string;
+            origin: string;
+            /** @default false */
+            adopted: boolean;
         };
         ClientRequest: {
             clientId: string;
@@ -23796,6 +23931,7 @@ export interface components {
             kind: components["schemas"]["ApiKeyKind"];
             origins?: null | string[];
             allowedIpRanges?: null | string[];
+            groupIds?: null | string[];
         };
         CreateChatGroupRequest: {
             name: string;
@@ -24853,6 +24989,17 @@ export interface components {
             /** @default false */
             dryRun: boolean;
         };
+        McpOAuthDto: {
+            issuer: string;
+            authorizationUrl: string;
+            tokenUrl: string;
+            userInfoUrl: string;
+            discoveryUrl: string;
+            scopes: string[];
+            oidcScopes: string[];
+            clientId: null | string;
+            registrationUrl: null | string;
+        };
         MetadataValue: {
             lang?: null | string;
             ctx?: null | string;
@@ -25096,6 +25243,15 @@ export interface components {
         };
         PagedResultOfAuditEntryDto: {
             items: components["schemas"]["AuditEntryDto"][];
+            /** Format: int32 */
+            totalCount: number | string;
+            /** Format: int32 */
+            page: number | string;
+            /** Format: int32 */
+            pageSize: number | string;
+        };
+        PagedResultOfClientDto: {
+            items: components["schemas"]["ClientDto"][];
             /** Format: int32 */
             totalCount: number | string;
             /** Format: int32 */
@@ -26468,6 +26624,10 @@ export interface components {
         UnreadCountDto: {
             /** Format: int32 */
             count: number | string;
+        };
+        UpdateApiKeyRequest: {
+            scopes: string[];
+            groupIds?: null | string[];
         };
         UpdateCustomPermissionRequest: {
             displayName: string;
