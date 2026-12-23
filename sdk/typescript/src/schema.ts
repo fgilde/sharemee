@@ -6095,6 +6095,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/system/status/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SystemStatusActionRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number | string;
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/rate-limits": {
         parameters: {
             query?: never;
@@ -26481,6 +26529,20 @@ export interface components {
             product: string;
             version: string;
         };
+        SystemStatusAction: {
+            id: string;
+            title: string;
+            allTitle: string;
+            /** Format: int32 */
+            count: number | string;
+            /** @default false */
+            destructive: boolean;
+        };
+        SystemStatusActionRequest: {
+            section: string;
+            action: string;
+            key?: null | string;
+        };
         SystemStatusDto: {
             /** Format: date-time */
             at: string;
@@ -26503,6 +26565,7 @@ export interface components {
             message: string;
             /** Format: date-time */
             at?: null | string;
+            key?: null | string;
         };
         SystemStatusSection: {
             key: string;
@@ -26518,6 +26581,7 @@ export interface components {
             /** @default false */
             externalLink: boolean;
             links?: null | components["schemas"]["StatusLink"][];
+            actions?: null | components["schemas"]["SystemStatusAction"][];
         };
         TaskDto: {
             /** Format: uuid */

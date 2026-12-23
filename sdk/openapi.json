@@ -5508,6 +5508,50 @@
         }
       }
     },
+    "/api/v1/system/status/actions": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemStatusActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/rate-limits": {
       "get": {
         "tags": [
@@ -35284,6 +35328,60 @@
           }
         }
       },
+      "SystemStatusAction": {
+        "required": [
+          "id",
+          "title",
+          "allTitle",
+          "count",
+          "destructive"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "allTitle": {
+            "type": "string"
+          },
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "destructive": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "SystemStatusActionRequest": {
+        "required": [
+          "section",
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "key": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SystemStatusDto": {
         "required": [
           "at",
@@ -35365,6 +35463,12 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "key": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -35425,6 +35529,15 @@
             ],
             "items": {
               "$ref": "#/components/schemas/StatusLink"
+            }
+          },
+          "actions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SystemStatusAction"
             }
           }
         }
